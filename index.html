@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Juste pour Laurna ♡</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@300;400;500&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+
+:root {
+    --cream: #faf6f2;
+    --rose: #b66d80;
+    --dark: #4e3039;
+    --muted: #a58c91;
+    --white: #fffdfb;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--cream);
+    color: var(--dark);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+}
+
+button {
+    font-family: inherit;
+}
+
+.page {
+    min-height: 100vh;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 35px 18px;
+}
+
+.page.active {
+    display: flex;
+    animation: appear .7s ease;
+}
+
+.container {
+    width: 100%;
+    max-width: 520px;
+    margin: auto;
+    text-align: center;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.label {
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--rose);
+    margin-bottom: 25px;
+}
+
+.divider {
+    width: 45px;
+    height: 1px;
+    background: #e8c5ce;
+    margin: 25px auto;
+}
+
+/* BOUTONS */
+
+.main-button {
+    width: 100%;
+    max-width: 260px;
+    padding: 16px;
+    background: var(--dark);
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: .3s;
+}
+
+.main-button:hover {
+    background: var(--rose);
+}
+
+/* ACCUEIL */
+
+.lock-card {
+    background: var(--white);
+    padding: 55px 30px;
+    border: 1px solid #eadde0;
+    box-shadow: 0 20px 70px rgba(120,70,80,.05);
+}
+
+.lock-card h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 53px;
+    font-weight: 400;
+    line-height: 1.1;
+}
+
+.lock-card h1 em {
+    color: var(--rose);
+}
+
+.lock-card p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.9;
+    margin-top: 18px;
+}
+
+.code-input {
+    display: block;
+    width: 190px;
+    margin: 25px auto;
+    padding: 15px;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid #d8b6bf;
+    outline: none;
+    text-align: center;
+    font-size: 22px;
+    letter-spacing: 12px;
+    color: var(--dark);
+}
+
+.error {
+    font-size: 12px;
+    color: #c45c75;
+    margin-top: 15px;
+}
+
+/* ALBUM */
+
+.header {
+    margin-bottom: 30px;
+}
+
+.header h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 57px;
+    font-weight: 400;
+    line-height: 1.1;
+}
+
+.header h1 em {
+    color: var(--rose);
+}
+
+.header p {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 15px;
+    letter-spacing: 1px;
+}
+
+/* MESSAGE */
+
+.message-card {
+    background: var(--white);
+    border: 1px solid #eadde0;
+    padding: 32px 27px;
+    text-align: left;
+    box-shadow: 0 15px 50px rgba(120,70,80,.04);
+}
+
+.message-card h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 27px;
+    font-weight: 500;
+    margin-bottom: 20px;
+}
+
+.message-card p {
+    font-size: 13px;
+    line-height: 2;
+    font-weight: 300;
+    color: #795c65;
+    margin-bottom: 15px;
+}
+
+.message-card .ending {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px;
+    font-style: italic;
+    color: var(--rose);
+    margin-top: 20px;
+}
+
+/* PHOTOS */
+
+.album-section {
+    margin-top: 40px;
+}
+
+.album-title {
+    margin-bottom: 20px;
+}
+
+.album-title span {
+    font-size: 9px;
+    letter-spacing: 4px;
+    color: var(--rose);
+    text-transform: uppercase;
+}
+
+.album-title h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 35px;
+    font-weight: 400;
+    margin-top: 8px;
+}
+
+.photo-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.photo {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    display: block;
+    background: #eee4e6;
+    border: 1px solid #eadde0;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.photo:hover {
+    transform: scale(1.02);
+}
+
+/* AGRANDISSEMENT */
+
+.lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(30,20,25,.92);
+    z-index: 100;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.lightbox.open {
+    display: flex;
+}
+
+.lightbox img {
+    max-width: 95%;
+    max-height: 85vh;
+    object-fit: contain;
+}
+
+.close-lightbox {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 35px;
+    cursor: pointer;
+}
+
+/* NAVIGATION */
+
+.navigation {
+    margin-top: 30px;
+}
+
+/* PAGE RESSENTI */
+
+.response-card {
+    background: var(--white);
+    border: 1px solid #eadde0;
+    padding: 40px 27px;
+    box-shadow: 0 20px 70px rgba(120,70,80,.05);
+}
+
+.response-card h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 43px;
+    font-weight: 400;
+    line-height: 1.2;
+}
+
+.response-card h1 em {
+    color: var(--rose);
+}
+
+.response-card .intro {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 2;
+    margin: 20px 0 25px;
+}
+
+textarea {
+    width: 100%;
+    min-height: 190px;
+    resize: vertical;
+    padding: 18px;
+    border: 1px solid #e5cbd2;
+    background: #fffafa;
+    color: var(--dark);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px;
+    line-height: 1.6;
+    outline: none;
+}
+
+textarea:focus {
+    border-color: var(--rose);
+}
+
+textarea::placeholder {
+    color: #c6aeb5;
+}
+
+.response-card .main-button {
+    max-width: none;
+    margin-top: 18px;
+}
+
+.main-button:disabled {
+    opacity: .6;
+    cursor: wait;
+}
+
+.success {
+    display: none;
+    margin-top: 20px;
+    padding: 20px;
+    background: #f4e8e9;
+    color: var(--rose);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 23px;
+    line-height: 1.5;
+}
+
+.footer {
+    margin-top: 35px;
+    font-size: 9px;
+    color: #b99da5;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+/* MOBILE */
+
+@media(max-width: 420px) {
+
+    .lock-card {
+        padding: 40px 20px;
+    }
+
+    .header h1 {
+        font-size: 48px;
+    }
+
+    .photo {
+        height: 180px;
+    }
+
+    .message-card {
+        padding: 27px 20px;
+    }
+
+    .response-card {
+        padding: 35px 20px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- MUSIQUE INVISIBLE -->
+
+<audio id="music" loop preload="auto">
+    <source src="musique.mp3.m4a" type="audio/mp4">
+</audio>
+
+
+<!-- PAGE 0 : CODE SECRET -->
+
+<section class="page active" id="page0">
+
+    <div class="container">
+
+        <div class="label">
+            A little something for you
+        </div>
+
+        <div class="lock-card">
+
+            <h1>
+                Juste pour<br>
+                <em>Laurna.</em>
+            </h1>
+
+            <p>
+                J'ai préparé quelque chose de spécial<br>
+                que j'aimerais partager avec toi.
+            </p>
+
+            <div class="divider"></div>
+
+            <input
+                type="password"
+                id="code"
+                class="code-input"
+                placeholder="••••"
+                maxlength="4"
+                inputmode="numeric"
+            >
+
+            <button class="main-button" onclick="unlock()">
+                Découvrir mon album
+            </button>
+
+            <div class="error" id="error"></div>
+
+        </div>
+
+        <div class="footer">
+            Made with love ♡
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- PAGE 1 : ALBUM -->
+
+<section class="page" id="page1">
+
+    <div class="container">
+
+        <div class="label">
+            A special place for you
+        </div>
+
+        <div class="header">
+
+            <h1>
+                Pour toi,<br>
+                <em>Laurna.</em>
+            </h1>
+
+            <p>Quelques mots et quelques souvenirs ♡</p>
+
+        </div>
+
+
+        <!-- MESSAGE -->
+
+        <div class="message-card">
+
+            <h2>Ma chère Laurna,</h2>
+
+            <p>
+                Je veux que tu saches à quel point je t'aime
+                beaucoup et combien tu es une belle personne.
+            </p>
+
+            <p>
+                J'aimerais que tu apprennes à avoir davantage
+                confiance en toi. Ne doute pas autant de ta
+                valeur et surtout, ne sois pas trop dure envers
+                toi-même. Tu as tellement de belles qualités
+                que tu ne remarques peut-être même pas.
+            </p>
+
+            <p>
+                Ne laisse jamais les difficultés te faire perdre
+                confiance en toi. Tu mérites de croire en tes
+                capacités, d'être heureuse et de voir tout le
+                bien que tu apportes autour de toi.
+            </p>
+
+            <p>
+                Et surtout, n'oublie jamais que tu n'es pas seule.
+                Peu importe les moments que tu traverses,
+                je suis là pour toi. Tu peux compter sur moi,
+                parler librement et être toi-même sans avoir
+                peur d'être jugée.
+            </p>
+
+            <p>
+                Je veux simplement te voir sourire, avancer
+                et réaliser tout ce dont tu es capable.
+            </p>
+
+            <p class="ending">
+                Je t'aime.
+            </p>
+
+            <div style="text-align:right; margin-top:25px;">
+
+                <span style="
+                    font-family:'Great Vibes',cursive;
+                    font-size:36px;
+                    color:#b66d80;
+                ">
+                    Ton chouchou ♡
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- ALBUM PHOTO -->
+
+        <div class="album-section">
+
+            <div class="album-title">
+
+                <span>Little memories</span>
+
+                <h2>Ton petit album</h2>
+
+            </div>
+
+            <div class="photo-grid">
+
+                <img src="Laurna1.jpg"
+                     class="photo"
+                     alt="Photo de Laurna"
+                     onclick="openPhoto(this)">
+
+                <img src="Laurna2.jpg"
+                     class="photo"
+                     alt="Photo de Laurna"
+                     onclick="openPhoto(this)">
+
+                <img src="Laurna3.jpg"
+                     class="photo"
+                     alt="Photo de Laurna"
+                     onclick="openPhoto(this)">
+
+                <img src="Laurna4.jpg"
+                     class="photo"
+                     alt="Photo de Laurna"
+                     onclick="openPhoto(this)">
+
+            </div>
+
+        </div>
+
+
+        <!-- CONTINUER -->
+
+        <div class="navigation">
+
+            <button class="main-button" onclick="showPage(2)">
+                Continuer →
+            </button>
+
+        </div>
+
+        <div class="footer">
+            Just for you, Laurna ♡
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- AGRANDISSEMENT PHOTO -->
+
+<div class="lightbox" id="lightbox" onclick="closePhoto()">
+
+    <button class="close-lightbox" onclick="closePhoto()">
+        ×
+    </button>
+
+    <img id="lightboxImage" src="" alt="Photo agrandie">
+
+</div>
+
+
+<!-- PAGE 2 : RESSENTI -->
+
+<section class="page" id="page2">
+
+    <div class="container">
+
+        <div class="label">
+            Your feelings matter
+        </div>
+
+        <div class="response-card">
+
+            <h1>
+                Maintenant,<br>
+                <em>je t'écoute.</em>
+            </h1>
+
+            <p class="intro">
+
+                Laurna, je t'ai partagé ce que j'avais sur le cœur.
+                Maintenant, j'aimerais connaître le tien.
+
+                <br><br>
+
+                Prends ton temps et exprime librement
+                ce que tu ressens. Il n'y a pas de
+                mauvaise réponse.
+
+                <br><br>
+
+                Tes mots resteront importants pour moi. ♡
+
+            </p>
+
+
+            <!-- FORMULAIRE FORMSPREE -->
+
+            <form
+                id="responseForm"
+                action="https://formspree.io/f/xpqvkbyb"
+                method="POST"
+            >
+
+                <textarea
+                    name="Ressenti de Laurna"
+                    placeholder="Écris ici tout ce que tu ressens..."
+                    required
+                ></textarea>
+
+                <button
+                    type="submit"
+                    class="main-button"
+                    id="sendButton"
+                >
+                    Envoyer mon ressenti ♡
+                </button>
+
+            </form>
+
+
+            <div class="success" id="success">
+
+                Merci Laurna d'avoir partagé
+                ce que tu ressens avec moi. ♡
+
+            </div>
+
+        </div>
+
+        <div class="footer">
+            Always here for you ♡
+        </div>
+
+    </div>
+
+</section>
+
+
+<script>
+
+// CODE SECRET ET LANCEMENT MUSIQUE
+
+const music = document.getElementById("music");
+
+function unlock() {
+
+    const code = document.getElementById("code").value;
+
+    if (code === "0105") {
+
+        showPage(1);
+
+        music.play().catch(error => {
+
+            console.log("La lecture audio a été bloquée par le navigateur.");
+
+        });
+
+    } else {
+
+        document.getElementById("error").textContent =
+        "Ce n'est pas le bon code. Réessaie ♡";
+
+    }
+
+}
+
+
+// NAVIGATION ENTRE LES PAGES
+
+function showPage(number) {
+
+    document.querySelectorAll(".page").forEach(page => {
+
+        page.classList.remove("active");
+
+    });
+
+    document.getElementById("page" + number).classList.add("active");
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+
+// TOUCHE ENTREE POUR LE CODE
+
+document.getElementById("code").addEventListener("keydown", function(e) {
+
+    if (e.key === "Enter") {
+        unlock();
+    }
+
+});
+
+
+// AGRANDIR LES PHOTOS
+
+function openPhoto(photo) {
+
+    document.getElementById("lightboxImage").src = photo.src;
+
+    document.getElementById("lightbox").classList.add("open");
+
+}
+
+function closePhoto() {
+
+    document.getElementById("lightbox").classList.remove("open");
+
+}
+
+
+// FORMULAIRE FORMSPREE
+
+const form = document.getElementById("responseForm");
+
+form.addEventListener("submit", async function(e) {
+
+    e.preventDefault();
+
+    const button = document.getElementById("sendButton");
+
+    button.disabled = true;
+    button.textContent = "Envoi en cours...";
+
+    try {
+
+        const response = await fetch(form.action, {
+
+            method: "POST",
+
+            body: new FormData(form),
+
+            headers: {
+                "Accept": "application/json"
+            }
+
+        });
+
+        if (response.ok) {
+
+            form.style.display = "none";
+
+            document.getElementById("success").style.display = "block";
+
+        } else {
+
+            button.disabled = false;
+            button.textContent = "Réessayer ♡";
+
+            alert("Une erreur est survenue. Réessaie.");
+
+        }
+
+    } catch (error) {
+
+        button.disabled = false;
+        button.textContent = "Réessayer ♡";
+
+        alert("Vérifie ta connexion Internet.");
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>
