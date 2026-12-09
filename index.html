@@ -4,21 +4,27 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Juste pour Laurna ♡</title>
+<title>LAURNA — A World Made For You</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@300;400;500&family=Great+Vibes&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@300;400;500&family=Great+Vibes&display=swap" rel="stylesheet">
 
 <style>
 
+/* =================================
+   VARIABLES
+================================= */
+
 :root {
-    --cream: #faf6f2;
-    --rose: #b66d80;
-    --dark: #4e3039;
-    --muted: #a58c91;
-    --white: #fffdfb;
+    --bg: #f8f4ef;
+    --paper: #fffdfa;
+    --rose: #bd8795;
+    --rose-light: #ead3d7;
+    --dark: #463139;
+    --muted: #a18d91;
+    --line: #eadfe0;
 }
 
 * {
@@ -27,41 +33,72 @@
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
-    background: var(--cream);
+    background: var(--bg);
     color: var(--dark);
     font-family: 'DM Sans', sans-serif;
-    min-height: 100vh;
+    overflow-x: hidden;
 }
 
 button {
     font-family: inherit;
 }
 
+/* =================================
+   BACKGROUND
+================================= */
+
+.background {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+    overflow: hidden;
+}
+
+.blur-circle {
+    position: absolute;
+    width: 450px;
+    height: 450px;
+    border-radius: 50%;
+    background: rgba(218, 174, 184, .15);
+    filter: blur(110px);
+}
+
+.blur-circle.one {
+    top: -250px;
+    left: -200px;
+}
+
+.blur-circle.two {
+    bottom: -250px;
+    right: -200px;
+}
+
+/* =================================
+   PAGES
+================================= */
+
 .page {
-    min-height: 100vh;
     display: none;
-    align-items: center;
-    justify-content: center;
-    padding: 35px 18px;
+    min-height: 100vh;
+    width: 100%;
+    padding: 35px 20px 60px;
 }
 
 .page.active {
-    display: flex;
-    animation: appear .7s ease;
+    display: block;
+    animation: pageReveal 1s ease both;
 }
 
-.container {
-    width: 100%;
-    max-width: 520px;
-    margin: auto;
-    text-align: center;
-}
-
-@keyframes appear {
+@keyframes pageReveal {
     from {
         opacity: 0;
-        transform: translateY(15px);
+        transform: translateY(20px);
     }
 
     to {
@@ -70,270 +107,644 @@ button {
     }
 }
 
-.label {
-    font-size: 10px;
-    letter-spacing: 4px;
+.container {
+    width: 100%;
+    max-width: 950px;
+    margin: auto;
+}
+
+/* =================================
+   TYPOGRAPHY
+================================= */
+
+.eyebrow {
+    font-size: 9px;
+    letter-spacing: 5px;
     text-transform: uppercase;
     color: var(--rose);
-    margin-bottom: 25px;
 }
 
-.divider {
-    width: 45px;
-    height: 1px;
-    background: #e8c5ce;
-    margin: 25px auto;
+.serif {
+    font-family: 'Cormorant Garamond', serif;
 }
 
-/* BOUTONS */
+.script {
+    font-family: 'Great Vibes', cursive;
+}
 
-.main-button {
-    width: 100%;
-    max-width: 260px;
-    padding: 16px;
+/* =================================
+   BUTTONS
+================================= */
+
+.button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    padding: 17px 28px;
     background: var(--dark);
     color: white;
-    border: none;
-    cursor: pointer;
-    font-size: 11px;
+    border: 1px solid var(--dark);
+    font-size: 10px;
     letter-spacing: 2px;
     text-transform: uppercase;
-    transition: .3s;
+    cursor: pointer;
+    transition: .35s ease;
 }
 
-.main-button:hover {
+.button:hover {
     background: var(--rose);
+    border-color: var(--rose);
+    transform: translateY(-3px);
 }
 
-/* ACCUEIL */
-
-.lock-card {
-    background: var(--white);
-    padding: 55px 30px;
-    border: 1px solid #eadde0;
-    box-shadow: 0 20px 70px rgba(120,70,80,.05);
+.button-outline {
+    background: transparent;
+    color: var(--dark);
+    border: 1px solid var(--line);
 }
 
-.lock-card h1 {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 53px;
-    font-weight: 400;
-    line-height: 1.1;
+.button-outline:hover {
+    color: white;
 }
 
-.lock-card h1 em {
+/* =================================
+   PAGE 0 : LOCK SCREEN
+================================= */
+
+#page0 {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#page0:not(.active) {
+    display: none;
+}
+
+.lock-container {
+    width: 100%;
+    max-width: 500px;
+    text-align: center;
+    background: rgba(255,253,250,.82);
+    border: 1px solid var(--line);
+    padding: 65px 35px;
+    box-shadow: 0 30px 100px rgba(70,40,50,.05);
+}
+
+.lock-small {
+    font-size: 10px;
+    letter-spacing: 5px;
     color: var(--rose);
+    text-transform: uppercase;
 }
 
-.lock-card p {
-    color: var(--muted);
+.lock-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(55px, 12vw, 85px);
+    line-height: .95;
+    font-weight: 300;
+    margin: 35px 0 20px;
+}
+
+.lock-title span {
+    display: block;
+    color: var(--rose);
+    font-style: italic;
+}
+
+.lock-description {
     font-size: 12px;
-    line-height: 1.9;
-    margin-top: 18px;
+    line-height: 2;
+    color: var(--muted);
+}
+
+.lock-divider {
+    width: 50px;
+    height: 1px;
+    background: var(--rose-light);
+    margin: 35px auto;
 }
 
 .code-input {
     display: block;
-    width: 190px;
-    margin: 25px auto;
-    padding: 15px;
-    background: transparent;
+    width: 180px;
+    margin: auto;
     border: none;
-    border-bottom: 1px solid #d8b6bf;
-    outline: none;
+    border-bottom: 1px solid #d8b9c0;
+    background: transparent;
+    padding: 15px;
     text-align: center;
     font-size: 22px;
     letter-spacing: 12px;
     color: var(--dark);
+    outline: none;
+}
+
+.code-input::placeholder {
+    color: #d4c3c6;
+    font-size: 14px;
+    letter-spacing: 7px;
+}
+
+.lock-container .button {
+    margin-top: 30px;
+    width: 100%;
+    max-width: 260px;
 }
 
 .error {
+    color: #b65c70;
     font-size: 12px;
-    color: #c45c75;
     margin-top: 15px;
 }
 
-/* ALBUM */
-
-.header {
-    margin-bottom: 30px;
-}
-
-.header h1 {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 57px;
-    font-weight: 400;
-    line-height: 1.1;
-}
-
-.header h1 em {
-    color: var(--rose);
-}
-
-.header p {
+.lock-footer {
+    margin-top: 35px;
     color: var(--muted);
-    font-size: 12px;
-    margin-top: 15px;
-    letter-spacing: 1px;
-}
-
-/* MESSAGE */
-
-.message-card {
-    background: var(--white);
-    border: 1px solid #eadde0;
-    padding: 32px 27px;
-    text-align: left;
-    box-shadow: 0 15px 50px rgba(120,70,80,.04);
-}
-
-.message-card h2 {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 27px;
-    font-weight: 500;
-    margin-bottom: 20px;
-}
-
-.message-card p {
-    font-size: 13px;
-    line-height: 2;
-    font-weight: 300;
-    color: #795c65;
-    margin-bottom: 15px;
-}
-
-.message-card .ending {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 24px;
-    font-style: italic;
-    color: var(--rose);
-    margin-top: 20px;
-}
-
-/* PHOTOS */
-
-.album-section {
-    margin-top: 40px;
-}
-
-.album-title {
-    margin-bottom: 20px;
-}
-
-.album-title span {
     font-size: 9px;
-    letter-spacing: 4px;
-    color: var(--rose);
+    letter-spacing: 3px;
     text-transform: uppercase;
 }
 
-.album-title h2 {
+/* =================================
+   PAGE 1 : HERO
+================================= */
+
+.hero {
+    text-align: center;
+    padding: 65px 0 55px;
+    position: relative;
+}
+
+.hero .eyebrow {
+    margin-bottom: 25px;
+}
+
+.hero-title {
     font-family: 'Cormorant Garamond', serif;
-    font-size: 35px;
-    font-weight: 400;
-    margin-top: 8px;
+    font-weight: 300;
+    font-size: clamp(75px, 15vw, 145px);
+    letter-spacing: -5px;
+    line-height: .85;
+    color: var(--dark);
 }
 
-.photo-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-}
-
-.photo {
-    width: 100%;
-    height: 220px;
-    object-fit: cover;
+.hero-title em {
     display: block;
-    background: #eee4e6;
-    border: 1px solid #eadde0;
+    color: var(--rose);
+    font-weight: 300;
+    font-style: italic;
+    font-size: .72em;
+    letter-spacing: -2px;
+    margin-top: 15px;
+}
+
+.hero-subtitle {
+    margin-top: 35px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--muted);
+}
+
+.hero-line {
+    height: 55px;
+    width: 1px;
+    background: var(--rose-light);
+    margin: 40px auto 0;
+}
+
+/* =================================
+   MESSAGE SECTION
+================================= */
+
+.section-label {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.section-label .eyebrow {
+    margin-bottom: 12px;
+}
+
+.section-label h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 43px;
+    font-weight: 400;
+}
+
+.message-section {
+    max-width: 680px;
+    margin: auto;
+}
+
+.letter {
+    background: var(--paper);
+    padding: 50px 45px;
+    border: 1px solid var(--line);
+    box-shadow: 0 25px 80px rgba(70,40,50,.035);
+}
+
+.letter-top {
+    display: flex;
+    justify-content: space-between;
+    font-size: 9px;
+    color: var(--rose);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 35px;
+}
+
+.letter h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 31px;
+    font-weight: 500;
+    margin-bottom: 23px;
+}
+
+.letter p {
+    color: #78646a;
+    font-size: 13px;
+    font-weight: 300;
+    line-height: 2.1;
+    margin-bottom: 17px;
+}
+
+.letter .final-message {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 25px;
+    font-style: italic;
+    color: var(--rose);
+    margin-top: 25px;
+}
+
+.signature {
+    text-align: right;
+    margin-top: 30px;
+}
+
+.signature span {
+    display: block;
+    font-size: 9px;
+    color: var(--muted);
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.signature strong {
+    font-family: 'Great Vibes', cursive;
+    font-size: 38px;
+    font-weight: 400;
+    color: var(--rose);
+}
+
+/* =================================
+   PHOTO ALBUM
+================================= */
+
+.album-section {
+    padding: 100px 0 80px;
+}
+
+.album-heading {
+    text-align: center;
+    margin-bottom: 65px;
+}
+
+.album-heading .eyebrow {
+    margin-bottom: 15px;
+}
+
+.album-heading h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(40px, 8vw, 65px);
+    font-weight: 400;
+}
+
+.album-heading p {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 12px;
+    letter-spacing: 1px;
+}
+
+/* Floating collage */
+
+.photo-collage {
+    max-width: 800px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1.15fr .85fr;
+    gap: 25px;
+    align-items: center;
+}
+
+.photo-main {
+    position: relative;
+    animation: floatA 6s ease-in-out infinite;
+}
+
+.photo-side {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.photo-card {
+    position: relative;
+    background: white;
+    padding: 10px 10px 35px;
+    box-shadow: 0 20px 50px rgba(70,40,50,.10);
     cursor: pointer;
-    transition: .3s;
+    transition: transform .5s ease, box-shadow .5s ease;
+    overflow: hidden;
 }
 
-.photo:hover {
-    transform: scale(1.02);
+.photo-card:hover {
+    transform: translateY(-9px) rotate(0deg) scale(1.025) !important;
+    box-shadow: 0 30px 65px rgba(70,40,50,.16);
+    z-index: 3;
 }
 
-/* AGRANDISSEMENT */
+.photo-card img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    background: #eee4e6;
+}
+
+.photo-main .photo-card {
+    height: 490px;
+    transform: rotate(-2deg);
+}
+
+.photo-side .photo-card {
+    height: 225px;
+}
+
+.photo-side .photo-card:nth-child(1) {
+    transform: rotate(2deg);
+    animation: floatB 7s ease-in-out infinite;
+}
+
+.photo-side .photo-card:nth-child(2) {
+    transform: rotate(-2deg);
+    animation: floatC 6s ease-in-out infinite;
+}
+
+.photo-main .photo-card {
+    animation: floatA 6s ease-in-out infinite;
+}
+
+.photo-caption {
+    position: absolute;
+    bottom: 10px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    color: var(--dark);
+}
+
+.photo-note {
+    text-align: center;
+    margin-top: 35px;
+    font-family: 'Great Vibes', cursive;
+    font-size: 29px;
+    color: var(--rose);
+}
+
+@keyframes floatA {
+    0%,100% { transform: translateY(0) rotate(-2deg); }
+    50% { transform: translateY(-12px) rotate(-1deg); }
+}
+
+@keyframes floatB {
+    0%,100% { transform: translateY(0) rotate(2deg); }
+    50% { transform: translateY(-10px) rotate(1deg); }
+}
+
+@keyframes floatC {
+    0%,100% { transform: translateY(0) rotate(-2deg); }
+    50% { transform: translateY(12px) rotate(-1deg); }
+}
+
+/* =================================
+   LIGHTBOX
+================================= */
 
 .lightbox {
+    display: none;
     position: fixed;
     inset: 0;
-    background: rgba(30,20,25,.92);
-    z-index: 100;
-    display: none;
-    justify-content: center;
+    z-index: 1000;
+    background: rgba(30,22,26,.95);
     align-items: center;
-    padding: 20px;
+    justify-content: center;
+    padding: 25px;
 }
 
 .lightbox.open {
     display: flex;
+    animation: pageReveal .3s ease;
 }
 
 .lightbox img {
-    max-width: 95%;
-    max-height: 85vh;
+    max-width: 85%;
+    max-height: 82vh;
     object-fit: contain;
 }
 
-.close-lightbox {
+.lightbox-close,
+.lightbox-arrow {
     position: absolute;
-    top: 20px;
-    right: 25px;
-    background: none;
-    border: none;
+    background: transparent;
     color: white;
-    font-size: 35px;
+    border: none;
     cursor: pointer;
+    font-size: 35px;
+    padding: 15px;
 }
 
-/* NAVIGATION */
-
-.navigation {
-    margin-top: 30px;
+.lightbox-close {
+    top: 15px;
+    right: 20px;
 }
 
-/* PAGE RESSENTI */
-
-.response-card {
-    background: var(--white);
-    border: 1px solid #eadde0;
-    padding: 40px 27px;
-    box-shadow: 0 20px 70px rgba(120,70,80,.05);
+.lightbox-arrow.left {
+    left: 10px;
 }
 
-.response-card h1 {
+.lightbox-arrow.right {
+    right: 10px;
+}
+
+.photo-counter {
+    position: absolute;
+    bottom: 25px;
+    color: white;
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+/* =================================
+   THREE MESSAGES
+================================= */
+
+.reminders {
+    padding: 55px 0 90px;
+}
+
+.reminder-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 15px;
+    margin-top: 35px;
+}
+
+.reminder-card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    padding: 30px 20px;
+    min-height: 190px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: .4s;
+    opacity: 0;
+    transform: translateY(25px);
+}
+
+.reminder-card.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.reminder-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(70,40,50,.06);
+}
+
+.reminder-number {
+    font-size: 10px;
+    color: var(--rose);
+    letter-spacing: 3px;
+}
+
+.reminder-card h3 {
     font-family: 'Cormorant Garamond', serif;
-    font-size: 43px;
-    font-weight: 400;
-    line-height: 1.2;
+    font-size: 25px;
+    font-weight: 500;
+    margin: 20px 0 10px;
 }
 
-.response-card h1 em {
+.reminder-card p {
+    font-size: 11px;
+    line-height: 1.9;
+    color: var(--muted);
+}
+
+/* =================================
+   MUSIC
+================================= */
+
+.music-note {
+    text-align: center;
+    padding: 25px;
+    margin: 20px auto 60px;
+    max-width: 450px;
+    background: rgba(234,211,215,.25);
+    border: 1px solid rgba(234,211,215,.6);
+}
+
+.music-note p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 23px;
     color: var(--rose);
 }
 
-.response-card .intro {
+.music-note span {
+    display: block;
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: var(--muted);
+    margin-top: 10px;
+    text-transform: uppercase;
+}
+
+/* =================================
+   PAGE 2 : FEEDBACK
+================================= */
+
+#page2 {
+    min-height: 100vh;
+    align-items: center;
+    justify-content: center;
+}
+
+#page2.active {
+    display: flex;
+}
+
+.response-container {
+    width: 100%;
+    max-width: 650px;
+    margin: auto;
+}
+
+.response-header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.response-header h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: clamp(50px, 10vw, 80px);
+    line-height: 1;
+    margin: 25px 0;
+}
+
+.response-header h1 em {
+    color: var(--rose);
+}
+
+.response-header p {
     color: var(--muted);
     font-size: 12px;
     line-height: 2;
-    margin: 20px 0 25px;
+}
+
+.response-box {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    padding: 40px;
+    box-shadow: 0 25px 80px rgba(70,40,50,.05);
+}
+
+.response-box label {
+    display: block;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 23px;
+    margin-bottom: 20px;
 }
 
 textarea {
+    display: block;
     width: 100%;
-    min-height: 190px;
-    resize: vertical;
-    padding: 18px;
-    border: 1px solid #e5cbd2;
+    min-height: 210px;
+    padding: 20px;
+    border: 1px solid var(--line);
     background: #fffafa;
-    color: var(--dark);
+    outline: none;
+    resize: vertical;
     font-family: 'Cormorant Garamond', serif;
     font-size: 19px;
-    line-height: 1.6;
-    outline: none;
+    line-height: 1.7;
+    color: var(--dark);
 }
 
 textarea:focus {
@@ -341,68 +752,154 @@ textarea:focus {
 }
 
 textarea::placeholder {
-    color: #c6aeb5;
+    color: #c7b3b8;
 }
 
-.response-card .main-button {
-    max-width: none;
-    margin-top: 18px;
+.submit-button {
+    width: 100%;
+    margin-top: 20px;
+    padding: 18px;
+    background: var(--dark);
+    color: white;
+    border: none;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: .3s;
 }
 
-.main-button:disabled {
+.submit-button:hover {
+    background: var(--rose);
+}
+
+.submit-button:disabled {
     opacity: .6;
-    cursor: wait;
 }
 
 .success {
     display: none;
+    text-align: center;
+    padding: 25px;
     margin-top: 20px;
-    padding: 20px;
-    background: #f4e8e9;
+    background: #f5e9eb;
     color: var(--rose);
     font-family: 'Cormorant Garamond', serif;
-    font-size: 23px;
+    font-size: 25px;
     line-height: 1.5;
 }
 
+/* =================================
+   FOOTER
+================================= */
+
 .footer {
-    margin-top: 35px;
+    text-align: center;
+    margin-top: 60px;
     font-size: 9px;
-    color: #b99da5;
-    letter-spacing: 3px;
+    color: var(--muted);
+    letter-spacing: 4px;
     text-transform: uppercase;
 }
 
-/* MOBILE */
+.final-signature {
+    font-family: 'Great Vibes', cursive;
+    color: var(--rose);
+    font-size: 35px;
+    text-align: center;
+    margin-top: 30px;
+}
 
-@media(max-width: 420px) {
+/* =================================
+   MOBILE RESPONSIVE
+================================= */
 
-    .lock-card {
-        padding: 40px 20px;
+@media(max-width:650px) {
+
+    .hero {
+        padding: 55px 0 40px;
     }
 
-    .header h1 {
-        font-size: 48px;
+    .hero-title {
+        font-size: 85px;
     }
 
-    .photo {
-        height: 180px;
+    .letter {
+        padding: 32px 24px;
     }
 
-    .message-card {
-        padding: 27px 20px;
+    .photo-collage {
+        gap: 12px;
     }
 
-    .response-card {
-        padding: 35px 20px;
+    .photo-main .photo-card {
+        height: 390px;
     }
 
+    .photo-side {
+        gap: 15px;
+    }
+
+    .photo-side .photo-card {
+        height: 185px;
+    }
+
+    .photo-card {
+        padding: 7px 7px 28px;
+    }
+
+    .photo-caption {
+        font-size: 14px;
+        bottom: 7px;
+    }
+
+    .reminder-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .reminder-card {
+        min-height: 150px;
+    }
+
+    .response-box {
+        padding: 25px 20px;
+    }
+
+}
+
+@media(max-width:380px) {
+
+    .hero-title {
+        font-size: 68px;
+    }
+
+    .photo-main .photo-card {
+        height: 310px;
+    }
+
+    .photo-side .photo-card {
+        height: 145px;
+    }
+
+}
+
+@media(prefers-reduced-motion:reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+    }
 }
 
 </style>
 </head>
 
 <body>
+
+<div class="background">
+    <div class="blur-circle one"></div>
+    <div class="blur-circle two"></div>
+</div>
 
 <!-- MUSIQUE INVISIBLE -->
 
@@ -411,29 +908,31 @@ textarea::placeholder {
 </audio>
 
 
-<!-- PAGE 0 : CODE SECRET -->
+<!-- =================================
+     PAGE 0 : VERROUILLAGE
+================================= -->
 
 <section class="page active" id="page0">
 
     <div class="container">
 
-        <div class="label">
-            A little something for you
-        </div>
+        <div class="lock-container">
 
-        <div class="lock-card">
+            <div class="lock-small">
+                A PRIVATE LITTLE WORLD
+            </div>
 
-            <h1>
-                Juste pour<br>
-                <em>Laurna.</em>
+            <h1 class="lock-title">
+                Just for
+                <span>Laurna.</span>
             </h1>
 
-            <p>
-                J'ai préparé quelque chose de spécial<br>
-                que j'aimerais partager avec toi.
+            <p class="lock-description">
+                I created something special for you.<br>
+                Take a little moment for yourself.
             </p>
 
-            <div class="divider"></div>
+            <div class="lock-divider"></div>
 
             <input
                 type="password"
@@ -442,18 +941,19 @@ textarea::placeholder {
                 placeholder="••••"
                 maxlength="4"
                 inputmode="numeric"
+                autocomplete="off"
             >
 
-            <button class="main-button" onclick="unlock()">
-                Découvrir mon album
+            <button class="button" onclick="unlock()">
+                Discover your world →
             </button>
 
             <div class="error" id="error"></div>
 
-        </div>
+            <div class="lock-footer">
+                Made especially for you
+            </div>
 
-        <div class="footer">
-            Made with love ♡
         </div>
 
     </div>
@@ -461,33 +961,59 @@ textarea::placeholder {
 </section>
 
 
-<!-- PAGE 1 : ALBUM -->
+<!-- =================================
+     PAGE 1 : UNIVERS DE LAURNA
+================================= -->
 
 <section class="page" id="page1">
 
-    <div class="container">
+<div class="container">
 
-        <div class="label">
-            A special place for you
+
+    <!-- HERO -->
+
+    <header class="hero">
+
+        <div class="eyebrow">
+            A WORLD MADE FOR YOU
         </div>
 
-        <div class="header">
+        <h1 class="hero-title">
+            LAURNA
+            <em>just for you.</em>
+        </h1>
 
-            <h1>
-                Pour toi,<br>
-                <em>Laurna.</em>
-            </h1>
+        <p class="hero-subtitle">
+            A little reminder of how special you are.
+        </p>
 
-            <p>Quelques mots et quelques souvenirs ♡</p>
+        <div class="hero-line"></div>
+
+    </header>
+
+
+    <!-- MESSAGE -->
+
+    <section class="message-section">
+
+        <div class="section-label">
+
+            <div class="eyebrow">
+                A few words from my heart
+            </div>
+
+            <h2>Something to remember.</h2>
 
         </div>
 
+        <div class="letter">
 
-        <!-- MESSAGE -->
+            <div class="letter-top">
+                <span>A personal letter</span>
+                <span>♡</span>
+            </div>
 
-        <div class="message-card">
-
-            <h2>Ma chère Laurna,</h2>
+            <h3>Ma chère Laurna,</h3>
 
             <p>
                 Je veux que tu saches à quel point je t'aime
@@ -522,132 +1048,298 @@ textarea::placeholder {
                 et réaliser tout ce dont tu es capable.
             </p>
 
-            <p class="ending">
+            <p class="final-message">
                 Je t'aime.
             </p>
 
-            <div style="text-align:right; margin-top:25px;">
+            <div class="signature">
+                <span>WITH LOVE</span>
+                <strong>Ton chouchou ♡</strong>
+            </div>
 
-                <span style="
-                    font-family:'Great Vibes',cursive;
-                    font-size:36px;
-                    color:#b66d80;
-                ">
-                    Ton chouchou ♡
-                </span>
+        </div>
+
+    </section>
+
+
+    <!-- ALBUM PHOTO -->
+
+    <section class="album-section">
+
+        <div class="album-heading">
+
+            <div class="eyebrow">
+                A COLLECTION OF MOMENTS
+            </div>
+
+            <h2>Your little world.</h2>
+
+            <p>Four pictures, a little piece of you.</p>
+
+        </div>
+
+
+        <div class="photo-collage">
+
+
+            <!-- PHOTO PRINCIPALE -->
+
+            <div class="photo-main">
+
+                <div class="photo-card"
+                     onclick="openPhoto(0)">
+
+                    <img
+                        src="Laurna1.jpg"
+                        alt="Laurna - photo 1"
+                    >
+
+                    <div class="photo-caption">
+                        Beautiful you
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- TROIS AUTRES PHOTOS -->
+
+            <div class="photo-side">
+
+                <div class="photo-card"
+                     onclick="openPhoto(1)">
+
+                    <img
+                        src="Laurna2.jpg"
+                        alt="Laurna - photo 2"
+                    >
+
+                    <div class="photo-caption">
+                        A lovely moment
+                    </div>
+
+                </div>
+
+
+                <div class="photo-card"
+                     onclick="openPhoto(2)">
+
+                    <img
+                        src="Laurna3.jpg"
+                        alt="Laurna - photo 3"
+                    >
+
+                    <div class="photo-caption">
+                        Simply you
+                    </div>
+
+                </div>
+
+
+                <div class="photo-card"
+                     onclick="openPhoto(3)">
+
+                    <img
+                        src="Laurna4.jpg"
+                        alt="Laurna - photo 4"
+                    >
+
+                    <div class="photo-caption">
+                        One of a kind
+                    </div>
+
+                </div>
 
             </div>
 
         </div>
 
-
-        <!-- ALBUM PHOTO -->
-
-        <div class="album-section">
-
-            <div class="album-title">
-
-                <span>Little memories</span>
-
-                <h2>Ton petit album</h2>
-
-            </div>
-
-            <div class="photo-grid">
-
-                <img src="Laurna1.jpg"
-                     class="photo"
-                     alt="Photo de Laurna"
-                     onclick="openPhoto(this)">
-
-                <img src="Laurna2.jpg"
-                     class="photo"
-                     alt="Photo de Laurna"
-                     onclick="openPhoto(this)">
-
-                <img src="Laurna3.jpg"
-                     class="photo"
-                     alt="Photo de Laurna"
-                     onclick="openPhoto(this)">
-
-                <img src="Laurna4.jpg"
-                     class="photo"
-                     alt="Photo de Laurna"
-                     onclick="openPhoto(this)">
-
-            </div>
-
+        <div class="photo-note">
+            Every picture has its own little story.
         </div>
 
+    </section>
 
-        <!-- CONTINUER -->
 
-        <div class="navigation">
+    <!-- PHOTO LIGHTBOX -->
 
-            <button class="main-button" onclick="showPage(2)">
-                Continuer →
-            </button>
+    <div class="lightbox" id="lightbox">
 
-        </div>
+        <button
+            class="lightbox-close"
+            onclick="closePhoto()"
+        >×</button>
 
-        <div class="footer">
-            Just for you, Laurna ♡
+        <button
+            class="lightbox-arrow left"
+            onclick="changePhoto(-1)"
+        >‹</button>
+
+        <img id="lightboxImage" src="" alt="Photo de Laurna">
+
+        <button
+            class="lightbox-arrow right"
+            onclick="changePhoto(1)"
+        >›</button>
+
+        <div class="photo-counter" id="photoCounter">
+            01 / 04
         </div>
 
     </div>
 
-</section>
+
+    <!-- THREE REMINDERS -->
+
+    <section class="reminders">
+
+        <div class="section-label">
+
+            <div class="eyebrow">
+                NEVER FORGET
+            </div>
+
+            <h2>Three little reminders.</h2>
+
+        </div>
 
 
-<!-- AGRANDISSEMENT PHOTO -->
+        <div class="reminder-grid">
 
-<div class="lightbox" id="lightbox" onclick="closePhoto()">
+            <div class="reminder-card">
 
-    <button class="close-lightbox" onclick="closePhoto()">
-        ×
-    </button>
+                <div class="reminder-number">01 / YOU</div>
 
-    <img id="lightboxImage" src="" alt="Photo agrandie">
+                <div>
+                    <h3>Your value.</h3>
+
+                    <p>
+                        Tu es une belle personne.
+                        Ne laisse jamais personne
+                        te faire oublier ta valeur.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="reminder-card">
+
+                <div class="reminder-number">02 / BELIEVE</div>
+
+                <div>
+                    <h3>Believe in yourself.</h3>
+
+                    <p>
+                        Tu es capable de tellement
+                        de choses. Apprends à croire
+                        en toi.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="reminder-card">
+
+                <div class="reminder-number">03 / ALWAYS</div>
+
+                <div>
+                    <h3>I'm here.</h3>
+
+                    <p>
+                        Même dans tes moments difficiles,
+                        rappelle-toi que tu peux compter
+                        sur moi.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- MUSIC NOTE -->
+
+    <div class="music-note">
+
+        <p>
+            J'ai une petite mélodie juste pour toi.
+        </p>
+
+        <span>
+            A little song, just for you ♡
+        </span>
+
+    </div>
+
+
+    <!-- GO TO PAGE 2 -->
+
+    <div style="text-align:center; padding-bottom:30px;">
+
+        <div class="eyebrow" style="margin-bottom:20px;">
+            ONE LAST THING
+        </div>
+
+        <button
+            class="button"
+            onclick="showPage(2)"
+        >
+            There's something I want to ask you →
+        </button>
+
+    </div>
+
+
+    <div class="footer">
+        A little world made for Laurna
+    </div>
 
 </div>
 
+</section>
 
-<!-- PAGE 2 : RESSENTI -->
+
+<!-- =================================
+     PAGE 2 : RESSENTI
+================================= -->
 
 <section class="page" id="page2">
 
-    <div class="container">
+    <div class="response-container">
 
-        <div class="label">
-            Your feelings matter
-        </div>
+        <div class="response-header">
 
-        <div class="response-card">
+            <div class="eyebrow">
+                YOUR THOUGHTS MATTER
+            </div>
 
             <h1>
                 Maintenant,<br>
                 <em>je t'écoute.</em>
             </h1>
 
-            <p class="intro">
-
+            <p>
                 Laurna, je t'ai partagé ce que j'avais sur le cœur.
+                <br>
                 Maintenant, j'aimerais connaître le tien.
-
                 <br><br>
-
                 Prends ton temps et exprime librement
-                ce que tu ressens. Il n'y a pas de
-                mauvaise réponse.
-
-                <br><br>
-
-                Tes mots resteront importants pour moi. ♡
-
+                ce que tu ressens.
+                <br>
+                Il n'y a pas de mauvaise réponse.
+                <br>
+                Tes mots comptent pour moi.
             </p>
 
+        </div>
 
-            <!-- FORMULAIRE FORMSPREE -->
+
+        <div class="response-box">
 
             <form
                 id="responseForm"
@@ -655,7 +1347,12 @@ textarea::placeholder {
                 method="POST"
             >
 
+                <label for="feeling">
+                    Qu'as-tu sur le cœur, Laurna ?
+                </label>
+
                 <textarea
+                    id="feeling"
                     name="Ressenti de Laurna"
                     placeholder="Écris ici tout ce que tu ressens..."
                     required
@@ -663,10 +1360,10 @@ textarea::placeholder {
 
                 <button
                     type="submit"
-                    class="main-button"
+                    class="submit-button"
                     id="sendButton"
                 >
-                    Envoyer mon ressenti ♡
+                    Send your message ♡
                 </button>
 
             </form>
@@ -675,11 +1372,20 @@ textarea::placeholder {
             <div class="success" id="success">
 
                 Merci Laurna d'avoir partagé
-                ce que tu ressens avec moi. ♡
+                ce que tu ressens avec moi.
+
+                <br>
+
+                Tes mots sont précieux. ♡
+
+                <div class="final-signature">
+                    Ton chouchou
+                </div>
 
             </div>
 
         </div>
+
 
         <div class="footer">
             Always here for you ♡
@@ -692,9 +1398,13 @@ textarea::placeholder {
 
 <script>
 
-// CODE SECRET ET LANCEMENT MUSIQUE
+/* =================================
+   AUDIO
+================================= */
 
 const music = document.getElementById("music");
+
+let musicStarted = false;
 
 function unlock() {
 
@@ -702,13 +1412,23 @@ function unlock() {
 
     if (code === "0105") {
 
+        document.getElementById("error").textContent = "";
+
         showPage(1);
 
-        music.play().catch(error => {
+        if (!musicStarted) {
 
-            console.log("La lecture audio a été bloquée par le navigateur.");
+            music.play().then(() => {
 
-        });
+                musicStarted = true;
+
+            }).catch(error => {
+
+                console.log("Lecture audio bloquée par le navigateur.");
+
+            });
+
+        }
 
     } else {
 
@@ -720,7 +1440,9 @@ function unlock() {
 }
 
 
-// NAVIGATION ENTRE LES PAGES
+/* =================================
+   NAVIGATION
+================================= */
 
 function showPage(number) {
 
@@ -730,7 +1452,9 @@ function showPage(number) {
 
     });
 
-    document.getElementById("page" + number).classList.add("active");
+    const target = document.getElementById("page" + number);
+
+    target.classList.add("active");
 
     window.scrollTo({
         top: 0,
@@ -740,7 +1464,9 @@ function showPage(number) {
 }
 
 
-// TOUCHE ENTREE POUR LE CODE
+/* =================================
+   ENTER KEY
+================================= */
 
 document.getElementById("code").addEventListener("keydown", function(e) {
 
@@ -751,13 +1477,54 @@ document.getElementById("code").addEventListener("keydown", function(e) {
 });
 
 
-// AGRANDIR LES PHOTOS
+/* =================================
+   PHOTO GALLERY
+================================= */
 
-function openPhoto(photo) {
+const photos = [
+    "Laurna1.jpg",
+    "Laurna2.jpg",
+    "Laurna3.jpg",
+    "Laurna4.jpg"
+];
 
-    document.getElementById("lightboxImage").src = photo.src;
+let currentPhoto = 0;
+
+function openPhoto(index) {
+
+    currentPhoto = index;
+
+    updateLightbox();
 
     document.getElementById("lightbox").classList.add("open");
+
+    document.body.style.overflow = "hidden";
+
+}
+
+function updateLightbox() {
+
+    document.getElementById("lightboxImage").src =
+    photos[currentPhoto];
+
+    document.getElementById("photoCounter").textContent =
+    String(currentPhoto + 1).padStart(2,"0") + " / 04";
+
+}
+
+function changePhoto(direction) {
+
+    currentPhoto += direction;
+
+    if (currentPhoto < 0) {
+        currentPhoto = photos.length - 1;
+    }
+
+    if (currentPhoto >= photos.length) {
+        currentPhoto = 0;
+    }
+
+    updateLightbox();
 
 }
 
@@ -765,10 +1532,68 @@ function closePhoto() {
 
     document.getElementById("lightbox").classList.remove("open");
 
+    document.body.style.overflow = "";
+
 }
 
 
-// FORMULAIRE FORMSPREE
+/* LIGHTBOX KEYBOARD */
+
+document.addEventListener("keydown", function(e) {
+
+    if (!document.getElementById("lightbox").classList.contains("open")) {
+        return;
+    }
+
+    if (e.key === "Escape") {
+        closePhoto();
+    }
+
+    if (e.key === "ArrowRight") {
+        changePhoto(1);
+    }
+
+    if (e.key === "ArrowLeft") {
+        changePhoto(-1);
+    }
+
+});
+
+
+/* =================================
+   REMINDER ANIMATIONS
+================================= */
+
+const observer = new IntersectionObserver((entries) => {
+
+    entries.forEach((entry, index) => {
+
+        if (entry.isIntersecting) {
+
+            entry.target.style.transitionDelay = (index * 120) + "ms";
+
+            entry.target.classList.add("visible");
+
+            observer.unobserve(entry.target);
+
+        }
+
+    });
+
+}, {
+    threshold: 0.15
+});
+
+document.querySelectorAll(".reminder-card").forEach(card => {
+
+    observer.observe(card);
+
+});
+
+
+/* =================================
+   FORM SUBMISSION
+================================= */
 
 const form = document.getElementById("responseForm");
 
@@ -779,6 +1604,7 @@ form.addEventListener("submit", async function(e) {
     const button = document.getElementById("sendButton");
 
     button.disabled = true;
+
     button.textContent = "Envoi en cours...";
 
     try {
@@ -804,6 +1630,7 @@ form.addEventListener("submit", async function(e) {
         } else {
 
             button.disabled = false;
+
             button.textContent = "Réessayer ♡";
 
             alert("Une erreur est survenue. Réessaie.");
@@ -813,6 +1640,7 @@ form.addEventListener("submit", async function(e) {
     } catch (error) {
 
         button.disabled = false;
+
         button.textContent = "Réessayer ♡";
 
         alert("Vérifie ta connexion Internet.");
